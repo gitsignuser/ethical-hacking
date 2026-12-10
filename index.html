@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CyberSec Trailhead — Hobby & Side-Gig Hacking Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a trail map. Tiers run top to bottom, each topic is a stop, prerequisite lines connect stops, a side panel holds the stop's resources. */
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F2F5F5; --surface: #FFFFFF; --ink: #112124; --muted: #566B6F; --line: #CBD6D8;
+  --accent: #0F766E; --accent-ink: #FFFFFF; --active-bg: #E0F2F1;
+  --done: #15803D; --done-bg: #DCFCE7;
+  --next: #D97706; --next-bg: #FEF3C7; --next-ink: #78350F;
+  --lock: #8A9B9E; --scrim: rgba(17,33,36,.35);
+  --f-display: "Space Grotesk", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1215; --surface: #131E22; --ink: #E6EFF0; --muted: #8FA5A9; --line: #25373C;
+    --accent: #2DD4BF; --accent-ink: #041A18; --active-bg: #0F2928;
+    --done: #4ADE80; --done-bg: #11291B;
+    --next: #FBBF24; --next-bg: #2B210B; --next-ink: #FDE68A;
+    --lock: #5F7478; --scrim: rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1215; --surface: #131E22; --ink: #E6EFF0; --muted: #8FA5A9; --line: #25373C;
+  --accent: #2DD4BF; --accent-ink: #041A18; --active-bg: #0F2928;
+  --done: #4ADE80; --done-bg: #11291B;
+  --next: #FBBF24; --next-bg: #2B210B; --next-ink: #FDE68A;
+  --lock: #5F7478; --scrim: rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+.brand h1 { font-family: var(--f-display); font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.brand p { margin: 6px 0 0; color: var(--muted); max-width: 58ch; }
+.stats { display: flex; flex-direction: column; gap: 6px; min-width: min(100%, 280px); }
+.stats .row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.stats b { font-family: var(--f-mono); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+
+.goal { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 7px 12px; font-size: 13px; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* study next */
+.next { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--next); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--next-ink); background: var(--next-bg); align-self: flex-start; padding: 2px 8px; border-radius: 4px; }
+.next h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 0; letter-spacing: -.01em; }
+.next .why { margin: 0; color: var(--muted); max-width: 72ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.alts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.chip { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 3px 10px; font-size: 13px; color: var(--ink); }
+button.chip:hover { border-color: var(--accent); }
+
+/* tree */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--lock); }
+.legend .l-done::before { background: var(--done); border-color: var(--done); }
+.legend .l-active::before { background: var(--active-bg); border-color: var(--accent); }
+.legend .l-ready::before { border-color: var(--ink); }
+.legend .l-lock::before { border-style: dashed; }
+.tree { position: relative; display: flex; flex-direction: column; gap: 40px; padding: 4px 0; }
+#edges { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+#edges path { fill: none; stroke: var(--line); stroke-width: 1.6; }
+#edges path.ok { stroke: var(--done); opacity: .75; }
+.tier { position: relative; z-index: 1; }
+.tier h3 { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.tier .nodes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.node { position: relative; flex: 0 0 168px; min-width: 0; text-align: left; background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 86px; transition: transform .15s ease; }
+.node .nt { font-family: var(--f-display); font-weight: 600; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.node .nm { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.node .bar { height: 5px; }
+.node .nafter { display: none; font-size: 11px; color: var(--muted); }
+.node .tag { position: absolute; top: -10px; right: 8px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: var(--next); color: #1d1300; font-weight: 600; }
+.node.s-locked { border-style: dashed; border-color: var(--lock); }
+.node.s-locked .nt { color: var(--muted); }
+.node.s-active { border-color: var(--accent); background: var(--active-bg); }
+.node.s-complete { border-color: var(--done); background: var(--done-bg); }
+.node.s-complete .bar > i { background: var(--done); }
+.node.is-next { box-shadow: 0 0 0 3px var(--next); }
+.node:hover { transform: translateY(-1px); }
+.opt { font-style: normal; opacity: .8; font-weight: 400; font-size: 12px; }
+
+/* panel */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 20; }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(450px, 100%); z-index: 30;
+  background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  padding-left: 20px; padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 14px;
+}
+.panel .head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.panel h2 { font-family: var(--f-display); font-size: 1.4rem; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+.panel .x { border: 1px solid var(--line); background: transparent; border-radius: 8px; width: 34px; height: 34px; flex: none; font-size: 18px; line-height: 1; }
+.panel .desc { margin: 0; color: var(--muted); }
+.rel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.res { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.res li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+.chk { flex: none; width: 24px; height: 24px; border: 2px solid var(--lock); border-radius: 6px; background: transparent; display: grid; place-items: center; padding: 0; color: transparent; font-size: 14px; font-weight: 700; margin-top: 1px; }
+.chk[aria-checked="true"] { background: var(--done); border-color: var(--done); color: #fff; }
+.res .rt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.res a { font-weight: 500; text-decoration: none; color: var(--ink); overflow-wrap: anywhere; }
+.res a:hover { color: var(--accent); text-decoration: underline; }
+.res .ty { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.res li.done a { color: var(--muted); text-decoration: line-through; }
+.res .start { color: var(--next-ink); background: var(--next-bg); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.panel .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.panel .tools button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 5px 10px; font-size: 13px; color: var(--muted); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+footer .f-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+footer button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 4px 10px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .tier .nodes { gap: 14px 10px; }
+  .node { flex: 1 1 calc(50% - 6px); }
+  .node .nafter { display: block; }
+  #edges { display: none; }
+  .tree { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i, .node { transition: none; } .node:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>CyberSec Trailhead</h1>
+      <p>A prerequisite map of 22 hands-on hacking topics built for hobbyists, CTF players, and bug bounty side-gigs — adapted from <a href="https://www.itshahirx.com/roadmap" target="_blank" rel="noopener">itshahirx.com/roadmap</a> with extra labs and tools. No job-hunting fluff; just authorized hacking.</p>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="row"><span>Resources done</span><b id="st-res">0 / 0</b></div>
+      <div class="bar"><i id="st-bar" style="width:0%"></i></div>
+      <div class="row"><span>Topics complete</span><b id="st-top">0 / 0</b></div>
+    </div>
+  </header>
+
+  <div class="goal">
+    <span>Recommend for</span>
+    <div class="seg" role="group" aria-label="Hacking focus">
+      <button type="button" data-goal="bounty" aria-pressed="true">Bug Bounty & Side-Gig</button>
+      <button type="button" data-goal="ctf" aria-pressed="false">CTF & Hobby Hacking</button>
+      <button type="button" data-goal="all" aria-pressed="false">Everything</button>
+    </div>
+  </div>
+
+  <section class="next" id="next" aria-label="Hack next"></section>
+
+  <div class="legend" aria-hidden="true">
+    <span class="l-done">Complete</span>
+    <span class="l-active">In progress</span>
+    <span class="l-ready">Ready to start</span>
+    <span class="l-lock">Needs earlier topics first</span>
+  </div>
+
+  <main class="tree" id="tree"><svg id="edges" aria-hidden="true"></svg></main>
+
+  <footer>
+    <span id="sync">Saved locally in your browser · Authorized labs & targets only</span>
+    <div class="f-actions">
+      <button type="button" id="theme-btn">Toggle theme</button>
+      <button type="button" id="reset">Reset progress</button>
+    </div>
+  </footer>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="panel" class="panel" hidden aria-label="Topic resources"></aside>
+
+<script>
+const TIERS = ["Foundations", "Core Skills", "Hands-On Hacking", "Deepen & Side-Gig", "Frontier Labs"];
+const GOALS = { bounty: "Bug Bounty & Side-Gig", ctf: "CTF & Hobby Hacking" };
+
+/* id, t: title, d: description, p: prerequisites, g: [bounty, ctf] weight 0-3, o: optional (0/1), r: [title, url, type] */
+const NODES = [
+  /* TIER 0: FOUNDATIONS */
+  {
+    id: "os_linux",
+    t: "Linux & OS Fundamentals",
+    d: "The terminal, permissions, processes, and how operating systems actually work under the hood. Start here before touching hacking tools.",
+    p: [], g: [3, 3], o: 0,
+    r: [
+      ["Linux Journey (Grasshopper & beyond)", "https://linuxjourney.com/", "course"],
+      ["OverTheWire: Bandit Wargame", "https://overthewire.org/wargames/bandit/", "practice"],
+      ["CS50: Introduction to Computer Science, Harvard", "https://cs50.harvard.edu/x/", "course"],
+      ["The Missing Semester of Your CS Education, MIT", "https://missing.csail.mit.edu/", "course"],
+      ["ExplainShell (decode any Linux command)", "https://explainshell.com/", "tool"]
+    ]
+  },
+  {
+    id: "networking",
+    t: "Networking Basics",
+    d: "TCP/IP, DNS, HTTP, ports, routing, and subnetting. If you understand how packets move, every exploit makes ten times more sense.",
+    p: [], g: [3, 3], o: 0,
+    r: [
+      ["Professor Messer Network+ Free Course", "https://www.professormesser.com/", "video"],
+      ["TryHackMe: Network Fundamentals", "https://tryhackme.com/module/network-fundamentals", "practice"],
+      ["Beej's Guide to Network Concepts", "https://beej.us/guide/bgnet0/", "book"],
+      ["HTTP Overview, MDN Web Docs", "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", "docs"]
+    ]
+  },
+  {
+    id: "scripting",
+    t: "Python & Bash Scripting",
+    d: "Automate recon, write quick exploit PoCs, parse messy outputs, and glue command-line tools together.",
+    p: [], g: [3, 3], o: 0,
+    r: [
+      ["Python Tutorial Playlist, Corey Schafer", "https://www.youtube.com/playlist?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU", "video"],
+      ["Automate the Boring Stuff with Python", "https://automatetheboringstuff.com/", "book"],
+      ["Bash Academy / Scripting Guide", "https://guide.bash.academy/", "docs"],
+      ["Python Requests Library Docs", "https://requests.readthedocs.io/en/latest/", "docs"]
+    ]
+  },
+  {
+    id: "sec_basics",
+    t: "Security & Crypto Basics",
+    d: "Core security models, hashing, encryption, and how modern cryptography breaks when misimplemented.",
+    p: [], g: [2, 3], o: 0,
+    r: [
+      ["TryHackMe: Pre-Security Path", "https://tryhackme.com/path/outline/presecurity", "practice"],
+      ["Khan Academy: Cryptography", "https://www.khanacademy.org/computing/computer-science/cryptography", "course"],
+      ["CryptoHack (Interactive Crypto Challenges)", "https://cryptohack.org/", "practice"],
+      ["NIST Cybersecurity Framework", "https://www.nist.gov/cyberframework", "docs"],
+      ["CyberChef (The Cyber Swiss Army Knife)", "https://gchq.github.io/CyberChef/", "tool"]
+    ]
+  },
+
+  /* TIER 1: CORE SKILLS */
+  {
+    id: "sec_tools",
+    t: "Recon & Core Security Tools",
+    d: "Enumeration is 80% of hacking. Learn port scanning, directory fuzzing, vulnerability scanning, and asset discovery.",
+    p: ["os_linux", "networking"], g: [3, 3], o: 0,
+    r: [
+      ["TryHackMe: Complete Beginner Path", "https://tryhackme.com/path/outline/beginner", "practice"],
+      ["Nmap Official Reference Guide", "https://nmap.org/book/man.html", "docs"],
+      ["OpenVAS / Greenbone Community Edition", "https://www.greenbone.net/en/community-edition/", "tool"],
+      ["ffuf (Fast Web Fuzzer) GitHub & Usage", "https://github.com/ffuf/ffuf", "tool"],
+      ["SecLists (Wordlists for Fuzzing & Discovery)", "https://github.com/danielmiessler/SecLists", "repo"],
+      ["Shodan Search Engine", "https://www.shodan.io/", "tool"]
+    ]
+  },
+  {
+    id: "net_sec",
+    t: "Network Security & Traffic",
+    d: "Inspect live packets, understand firewalls and IDS/IPS, and build encrypted tunnels with WireGuard.",
+    p: ["networking"], g: [2, 3], o: 0,
+    r: [
+      ["Wireshark User's Guide & Sample Captures", "https://www.wireshark.org/docs/", "docs"],
+      ["Snort IDS Documentation & Rules", "https://www.snort.org/documents", "docs"],
+      ["WireGuard Quick Start Guide", "https://www.wireguard.com/quickstart/", "docs"],
+      ["HackTricks: Network Pentesting", "https://book.hacktricks.xyz/generic-methodologies-and-resources/pentesting-network", "docs"]
+    ]
+  },
+  {
+    id: "sys_sec",
+    t: "System Security & PrivEsc",
+    d: "How Linux and Windows systems get locked down — and how misconfigurations let you escalate from a low user to root/SYSTEM.",
+    p: ["os_linux"], g: [2, 3], o: 0,
+    r: [
+      ["TryHackMe: Windows Fundamentals 1", "https://tryhackme.com/room/windowsfundamentals1xbx", "practice"],
+      ["GTFOBins (Unix Binaries for PrivEsc)", "https://gtfobins.github.io/", "tool"],
+      ["LOLBAS (Living Off The Land Binaries)", "https://lolbas-project.github.io/", "tool"],
+      ["Wazuh Open-Source HIDS Setup Guide", "https://documentation.wazuh.com/", "docs"],
+      ["Nessus Essentials (Free for 16 IPs)", "https://www.tenable.com/products/nessus/nessus-essentials", "tool"],
+      ["PEASS-ng (LinPEAS / WinPEAS)", "https://github.com/peass-ng/PEASS-ng", "repo"]
+    ]
+  },
+  {
+    id: "web_sec",
+    t: "Web App Security (OWASP)",
+    d: "SQLi, XSS, SSRF, IDOR, CSRF, and broken auth. The highest-leverage skill for both side-gig bug bounties and web CTFs.",
+    p: ["networking", "scripting"], g: [3, 3], o: 0,
+    r: [
+      ["PortSwigger Web Security Academy", "https://portswigger.net/web-security", "practice"],
+      ["OWASP Top 10 Web Risks", "https://owasp.org/www-project-top-ten/", "docs"],
+      ["OWASP Juice Shop (Vulnerable Web App)", "https://owasp.org/www-project-juice-shop/", "practice"],
+      ["Burp Suite Community Edition Docs", "https://portswigger.net/burp/documentation/desktop", "tool"],
+      ["Caido (Lightweight Web Security Proxy)", "https://caido.io/", "tool"],
+      ["OWASP Secure Coding Practices Quick Reference", "https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/", "docs"]
+    ]
+  },
+
+  /* TIER 2: HANDS-ON HACKING */
+  {
+    id: "pentest",
+    t: "Pentesting & Exploitation",
+    d: "Chain recon, initial footholds, and privilege escalation on full lab boxes using structured methodology.",
+    p: ["sec_tools", "sys_sec"], g: [2, 3], o: 0,
+    r: [
+      ["Ethical Hacking in 12 Hours, TCM Security", "https://www.youtube.com/watch?v=3Kq1MIfTWCE", "video"],
+      ["Metasploit Unleashed, OffSec", "https://www.offsec.com/metasploit-unleashed/", "course"],
+      ["PayloadsAllTheThings", "https://github.com/swisskyrepo/PayloadsAllTheThings", "repo"],
+      ["Exploit Database (Exploit-DB)", "https://www.exploit-db.com/", "tool"],
+      ["RevShells (Reverse Shell Generator)", "https://www.revshells.com/", "tool"],
+      ["IppSec (Hack The Box Walkthroughs)", "https://ippsec.rocks/", "video"]
+    ]
+  },
+  {
+    id: "web_bounty",
+    t: "Web Hacking & Bug Hunting",
+    d: "Go beyond textbook OWASP into real-world bug hunting: subdomain recon, business logic flaws, race conditions, and reading disclosed reports.",
+    p: ["web_sec", "sec_tools"], g: [3, 2], o: 0,
+    r: [
+      ["Hacker101 (Free Web Hacking & CTF)", "https://www.hacker101.com/", "course"],
+      ["Bugcrowd University", "https://www.bugcrowd.com/hackers/bugcrowd-university/", "course"],
+      ["PentesterLand Bug Bounty Writeups", "https://pentester.land/writeups/", "blog"],
+      ["OWASP Web Security Testing Guide (WSTG)", "https://owasp.org/www-project-web-security-testing-guide/", "docs"],
+      ["NahamSec Bug Bounty Tutorials", "https://www.youtube.com/@NahamSec", "video"],
+      ["HackerOne Hacktivity (Disclosed Reports)", "https://hackerone.com/hacktivity", "blog"]
+    ]
+  },
+  {
+    id: "api_hacking",
+    t: "API & Auth Hacking",
+    d: "Modern apps run on REST, GraphQL, and JWTs. Hunt BOLA/IDOR, mass assignment, broken rate limits, and OAuth misconfigurations.",
+    p: ["web_sec"], g: [3, 2], o: 0,
+    r: [
+      ["OWASP API Security Top 10", "https://owasp.org/API-Security/", "docs"],
+      ["APIsec University (Free API Hacking Courses)", "https://www.apisecuniversity.com/", "course"],
+      ["OWASP crAPI (Vulnerable API Lab)", "https://github.com/OWASP/crAPI", "practice"],
+      ["JWT Attacks, PortSwigger Academy", "https://portswigger.net/web-security/jwt", "practice"],
+      ["GraphQL Vulnerabilities, PortSwigger Academy", "https://portswigger.net/web-security/graphql", "practice"]
+    ]
+  },
+  {
+    id: "blue_team",
+    t: "Forensics & Defensive Labs",
+    d: "Analyze disk images, memory dumps, and attack logs. Great for CTF forensics categories and understanding how defenders catch you.",
+    p: ["net_sec", "sys_sec"], g: [1, 2], o: 1,
+    r: [
+      ["Autopsy Digital Forensics Training", "https://www.autopsy.com/support/training/", "course"],
+      ["LetsDefend Blue Team Labs", "https://letsdefend.io/", "practice"],
+      ["CyberDefenders Blue Team CTFs", "https://cyberdefenders.org/", "practice"],
+      ["NIST Incident Response Guide SP 800-61r2", "https://csrc.nist.gov/pubs/sp/800/61/r2/final", "docs"],
+      ["Volatility 3 Memory Forensics", "https://github.com/volatilityfoundation/volatility3", "tool"]
+    ]
+  },
+  {
+    id: "social_osint",
+    t: "OSINT & Social Engineering",
+    d: "Open-source intelligence gathering, geolocation challenges, and understanding human-layer attack vectors.",
+    p: ["sec_tools"], g: [2, 2], o: 1,
+    r: [
+      ["OSINT Framework", "https://osintframework.com/", "tool"],
+      ["Social Engineering Framework", "https://www.social-engineer.org/framework/general-discussion/", "docs"],
+      ["Bellingcat Online Investigation Toolkit", "https://bellingcat.gitbook.io/toolkit", "tool"],
+      ["TryHackMe: OhSINT Room", "https://tryhackme.com/room/ohsint", "practice"]
+    ]
+  },
+  {
+    id: "cloud_sec",
+    t: "Cloud & Container Security",
+    d: "Misconfigured S3 buckets, IAM privilege escalation, SSRF to metadata services, and Docker container escapes.",
+    p: ["web_sec", "sys_sec"], g: [3, 1], o: 1,
+    r: [
+      ["flaws.cloud (AWS Hacking Challenges)", "http://flaws.cloud/", "practice"],
+      ["Hacking The Cloud Wiki", "https://hackingthe.cloud/", "docs"],
+      ["AWS Well-Architected Security Pillar", "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html", "docs"],
+      ["Docker Security Documentation", "https://docs.docker.com/engine/security/", "docs"],
+      ["AWS Cloud Security Fundamentals (Skill Builder)", "https://explore.skillbuilder.aws/", "course"]
+    ]
+  },
+
+  /* TIER 3: DEEPEN & SIDE-GIG */
+  {
+    id: "ad_hacking",
+    t: "Active Directory & Pivoting",
+    d: "Kerberoasting, Pass-the-Hash, BloodHound attack paths, and tunneling through internal networks on lab ranges.",
+    p: ["pentest", "net_sec"], g: [1, 3], o: 0,
+    r: [
+      ["The Hacker Recipes (Active Directory)", "https://www.thehacker.recipes/ad/", "docs"],
+      ["BloodHound Documentation", "https://bloodhound.readthedocs.io/", "tool"],
+      ["HackTricks: Active Directory Methodology", "https://book.hacktricks.xyz/windows-hardening/active-directory-methodology", "docs"],
+      ["NetExec (formerly CrackMapExec) Wiki", "https://www.netexec.wiki/", "tool"],
+      ["Ligolo-ng (Modern Network Pivoting)", "https://github.com/nicocha30/ligolo-ng", "tool"]
+    ]
+  },
+  {
+    id: "rev_bin",
+    t: "Reverse Engineering & Pwn",
+    d: "Assembly, Ghidra decompilation, buffer overflows, ROP chains, and heap exploitation. Core territory for serious CTF players.",
+    p: ["pentest", "scripting"], g: [1, 3], o: 0,
+    r: [
+      ["pwn.college (ASU Free Hands-On Dojo)", "https://pwn.college/", "course"],
+      ["Binary Exploitation Playlist, LiveOverflow", "https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN", "video"],
+      ["Ghidra Software Reverse Engineering Suite", "https://ghidra-sre.org/", "tool"],
+      ["Crackmes.one (RE Practice Binaries)", "https://crackmes.one/", "practice"],
+      ["Nightmare (Intro to Binary Exploitation & RE)", "https://guyinatuxedo.github.io/", "book"]
+    ]
+  },
+  {
+    id: "mobile_sec",
+    t: "Mobile App Hacking",
+    d: "Decompile APKs, bypass SSL pinning with Frida, and find hardcoded secrets or hidden API endpoints in mobile apps — a great lower-competition bounty niche.",
+    p: ["web_bounty", "api_hacking"], g: [3, 1], o: 1,
+    r: [
+      ["OWASP Mobile App Security Testing Guide (MASTG)", "https://mas.owasp.org/MASTG/", "book"],
+      ["Frida Dynamic Instrumentation Docs", "https://frida.re/docs/home/", "tool"],
+      ["MobSF (Mobile Security Framework)", "https://github.com/MobSF/Mobile-Security-Framework-MobSF", "tool"],
+      ["JADX (Dex to Java Decompiler)", "https://github.com/skylot/jadx", "tool"],
+      ["OWASP CrackMes (Mobile Challenges)", "https://mas.owasp.org/crackmes/", "practice"]
+    ]
+  },
+  {
+    id: "ctf_arena",
+    t: "CTF Arenas & Wargames",
+    d: "Put everything together in weekend competitions, seasonal boxes, and persistent wargames just for the thrill of the flag.",
+    p: ["pentest", "web_bounty"], g: [1, 3], o: 0,
+    r: [
+      ["picoCTF (Year-round Beginner to Pro CTFs)", "https://picoctf.org/", "practice"],
+      ["Hack The Box (Machines & Challenges)", "https://www.hackthebox.com/", "practice"],
+      ["CTFtime (Global Live CTF Calendar & Writeups)", "https://ctftime.org/", "tool"],
+      ["OverTheWire Wargames", "https://overthewire.org/wargames/", "practice"],
+      ["VulnHub (Downloadable Local Vulnerable VMs)", "https://www.vulnhub.com/", "practice"]
+    ]
+  },
+  {
+    id: "sidegig_ops",
+    t: "Bug Bounty & Side-Gig Ops",
+    d: "Pick good scopes, automate recon with ProjectDiscovery, avoid duplicates, and write crisp PoC reports that actually get paid.",
+    p: ["web_bounty", "api_hacking"], g: [3, 0], o: 0,
+    r: [
+      ["HackerOne Bug Bounty Programs", "https://hackerone.com/directory/programs", "practice"],
+      ["Bugcrowd Programs List", "https://bugcrowd.com/engagements", "practice"],
+      ["Intigriti (European Bug Bounty Platform)", "https://www.intigriti.com/", "practice"],
+      ["YesWeHack Programs", "https://www.yeswehack.com/", "practice"],
+      ["ProjectDiscovery Docs (Nuclei, Subfinder, httpx)", "https://docs.projectdiscovery.io/", "tool"],
+      ["How to Write a Good Bug Report, HackerOne", "https://docs.hackerone.com/en/articles/8475285-quality-reports", "docs"]
+    ]
+  },
+  {
+    id: "ai_sec",
+    t: "AI & LLM Red Teaming",
+    d: "Prompt injection, indirect tool hijacking, data exfiltration, and breaking AI integrations — a fast-growing hobby and bounty category.",
+    p: ["web_bounty", "api_hacking"], g: [3, 2], o: 1,
+    r: [
+      ["Gandalf by Lakera (Prompt Injection Game)", "https://gandalf.lakera.ai/", "practice"],
+      ["OWASP Top 10 for LLM Applications", "https://owasp.org/www-project-top-10-for-large-language-model-applications/", "docs"],
+      ["Crucible by Dreadnode (AI/ML Hacking Labs)", "https://crucible.dreadnode.io/", "practice"],
+      ["PortSwigger: Web LLM Attacks Labs", "https://portswigger.net/web-security/llm-attacks", "practice"],
+      ["Garak (LLM Vulnerability Scanner)", "https://github.com/NVIDIA/garak", "tool"]
+    ]
+  },
+
+  /* TIER 4: FRONTIER LABS */
+  {
+    id: "malware",
+    t: "Malware Analysis & Threat Intel",
+    d: "Detonate samples safely in sandboxes, map adversary TTPs with MITRE ATT&CK, and dissect how real-world malware operates.",
+    p: ["rev_bin", "blue_team"], g: [1, 2], o: 1,
+    r: [
+      ["ANY.RUN Interactive Malware Sandbox", "https://any.run/", "tool"],
+      ["MITRE ATT&CK Framework", "https://attack.mitre.org/", "docs"],
+      ["MITRE ATT&CK Threat Groups", "https://attack.mitre.org/groups/", "docs"],
+      ["MalwareBazaar (Real Samples for Isolated Labs)", "https://bazaar.abuse.ch/", "repo"],
+      ["REMnux (Linux Toolkit for Malware Analysis)", "https://remnux.org/", "tool"]
+    ]
+  },
+  {
+    id: "iot_hw",
+    t: "IoT, Hardware & RF Hacking",
+    d: "Dump router firmware, poke at UART/JTAG pins, explore industrial protocols, and experiment with software-defined radio.",
+    p: ["rev_bin", "net_sec"], g: [1, 2], o: 1,
+    r: [
+      ["OWASP IoT Attack Surface Areas", "https://owasp.org/www-project-internet-of-things/", "docs"],
+      ["CISA ICS-CERT Free Training", "https://www.cisa.gov/resources-tools/training", "course"],
+      ["Binwalk (Firmware Analysis Tool)", "https://github.com/ReFirmLabs/binwalk", "tool"],
+      ["RTL-SDR Quick Start Guide", "https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/", "docs"]
+    ]
+  }
+];
+
+/* ---------- derived structure ---------- */
+const BY = Object.fromEntries(NODES.map(n => [n.id, n]));
+const TYPE_LABEL = {
+  course: "Course", video: "Video", book: "Book", docs: "Docs",
+  paper: "Paper", repo: "Repo", tool: "Tool", practice: "Lab / Practice", blog: "Writeups"
+};
+function tierOf(n) {
+  if (n.tier != null) return n.tier;
+  n.tier = n.p.length ? 1 + Math.max(...n.p.map(p => tierOf(BY[p]))) : 0;
+  return n.tier;
+}
+NODES.forEach(tierOf);
+const DEPS = Object.fromEntries(NODES.map(n => [n.id, NODES.filter(m => m.p.includes(n.id)).map(m => m.id)]));
+function rid(u) {
+  let h = 5381;
+  for (let i = 0; i < u.length; i++) h = ((h << 5) + h + u.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+NODES.forEach(n => n.r = n.r.map(x => ({ title: x[0], url: x[1], type: x[2], id: rid(n.id + "|" + x[1]) })));
+const TOTAL = NODES.reduce((s, n) => s + n.r.length, 0);
+
+/* ---------- state ---------- */
+const LS = "cybertrailhead:v1";
+let state = { done: {}, goal: "bounty", theme: "" };
+try {
+  const s = JSON.parse(localStorage.getItem(LS) || "null");
+  if (s && s.done) state = { done: s.done, goal: s.goal || "bounty", theme: s.theme || "" };
+} catch (e) {}
+if (state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+
+let openId = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function compute() {
+  const c = {};
+  NODES.forEach(n => {
+    const d = n.r.filter(r => state.done[r.id]).length;
+    c[n.id] = { d, total: n.r.length, prog: d / n.r.length, complete: d === n.r.length, started: d > 0 && d < n.r.length };
+  });
+  NODES.forEach(n => {
+    const x = c[n.id];
+    x.unlocked = n.p.every(p => c[p].prog >= 0.5);
+    x.status = x.complete ? "complete" : x.started ? "active" : x.unlocked ? "ready" : "locked";
+  });
+  return c;
+}
+
+function recommend(c) {
+  const gi = state.goal === "bounty" ? 0 : state.goal === "ctf" ? 1 : -1;
+  return NODES.filter(n => !c[n.id].complete && c[n.id].unlocked).map(n => {
+    const w = gi < 0 ? 1.5 : n.g[gi];
+    return {
+      n,
+      score: w * 10 + (c[n.id].started ? 12 : 0) + DEPS[n.id].length * 2 - n.tier * 0.5 - (n.o ? 6 : 0)
+    };
+  }).sort((a, b) => b.score - a.score).map(x => x.n);
+}
+
+function reason(n, c) {
+  const gi = state.goal === "bounty" ? 0 : state.goal === "ctf" ? 1 : -1;
+  const parts = [];
+  if (c[n.id].started) parts.push("You are " + Math.round(c[n.id].prog * 100) + "% through this topic, so finishing it keeps your momentum.");
+  else if (!n.p.length) parts.push("It has no prerequisites, so you can jump in today.");
+  else parts.push("It builds on " + n.p.map(p => BY[p].t).join(", ") + ", which you have mostly covered.");
+  const dep = DEPS[n.id].filter(d => !c[d].complete);
+  if (dep.length) parts.push("Finishing it unlocks " + dep.slice(0, 3).map(d => BY[d].t).join(", ") + (dep.length > 3 ? " and more" : "") + ".");
+  if (gi >= 0 && n.g[gi] >= 3) parts.push("It is high-value for " + GOALS[state.goal] + ".");
+  return parts.join(" ");
+}
+
+/* ---------- render ---------- */
+function renderStats(c) {
+  const done = Object.keys(state.done).filter(k => NODES.some(n => n.r.some(r => r.id === k))).length;
+  $("st-res").textContent = done + " / " + TOTAL;
+  $("st-bar").style.width = (done / TOTAL * 100) + "%";
+  $("st-top").textContent = NODES.filter(n => c[n.id].complete).length + " / " + NODES.length;
+  document.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.goal === state.goal)));
+}
+
+function renderNext(c, recs) {
+  const el = $("next");
+  if (!recs.length) {
+    el.innerHTML = '<span class="eyebrow">Hack next</span><h2>Every unlocked topic is complete</h2><p class="why">Open any optional or frontier lab below, or jump straight into live CTFs and bug bounty programs.</p>';
+    return;
+  }
+  const n = recs[0], first = n.r.find(r => !state.done[r.id]);
+  const alts = recs.slice(1, 3);
+  el.innerHTML = '<span class="eyebrow">Hack next</span><h2>' + esc(n.t) + '</h2><p class="why">' + esc(reason(n, c)) + '</p>' +
+    '<div class="actions"><button type="button" class="btn" data-open="' + n.id + '">Open topic</button>' +
+    (first ? '<a class="btn ghost" href="' + esc(first.url) + '" target="_blank" rel="noopener">Start: ' + esc(first.title) + '</a>' : '') + '</div>' +
+    (alts.length ? '<div class="alts"><span>Also good:</span>' + alts.map(a => '<button type="button" class="chip" data-open="' + a.id + '">' + esc(a.t) + '</button>').join("") + '</div>' : '');
+}
+
+function renderTree(c, recs) {
+  const tree = $("tree"), svg = $("edges");
+  const nextId = recs.length ? recs[0].id : null;
+  const rows = TIERS.map((name, i) => {
+    const ns = NODES.filter(n => n.tier === i);
+    if (!ns.length) return "";
+    return '<section class="tier"><h3>' + esc(name) + '</h3><div class="nodes">' + ns.map(n => {
+      const x = c[n.id];
+      return '<button type="button" class="node s-' + x.status + (n.id === nextId ? ' is-next' : '') + '" data-open="' + n.id + '" data-id="' + n.id + '">' +
+        (n.id === nextId ? '<span class="tag">Next</span>' : '') +
+        '<span class="nt">' + esc(n.t) + (n.o ? ' <em class="opt">(optional)</em>' : '') + '</span>' +
+        '<span class="bar"><i style="width:' + (x.prog * 100) + '%"></i></span>' +
+        '<span class="nm"><span>' + x.d + '/' + x.total + '</span><span>' + (x.complete ? "done" : x.status === "locked" ? "locked" : Math.round(x.prog * 100) + "%") + '</span></span>' +
+        (n.p.length ? '<span class="nafter">after ' + esc(n.p.map(p => BY[p].t).join(", ")) + '</span>' : '') +
+        '</button>';
+    }).join("") + '</div></section>';
+  }).join("");
+  tree.innerHTML = rows;
+  tree.prepend(svg);
+  drawEdges(c);
+}
+
+function drawEdges(c) {
+  const tree = $("tree"), svg = $("edges");
+  if (!svg) return;
+  if (!tree.contains(svg)) tree.prepend(svg);
+  const box = tree.getBoundingClientRect();
+  svg.setAttribute("width", box.width);
+  svg.setAttribute("height", box.height);
+  if (getComputedStyle(svg).display === "none") { svg.innerHTML = ""; return; }
+  const cc = c || compute();
+  let d = "";
+  NODES.forEach(n => n.p.forEach(p => {
+    const a = tree.querySelector('[data-id="' + p + '"]'), b = tree.querySelector('[data-id="' + n.id + '"]');
+    if (!a || !b) return;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.left + ra.width / 2 - box.left, y1 = ra.bottom - box.top;
+    const x2 = rb.left + rb.width / 2 - box.left, y2 = rb.top - box.top;
+    const m = (y2 - y1) / 2;
+    d += '<path class="' + (cc[p].complete ? "ok" : "") + '" d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (y1 + m) + ' ' + x2 + ' ' + (y2 - m) + ' ' + x2 + ' ' + y2 + '"/>';
+  }));
+  svg.innerHTML = d;
+}
+
+function renderPanel(c) {
+  const p = $("panel"), s = $("scrim");
+  if (!openId) { p.hidden = true; s.hidden = true; return; }
+  const n = BY[openId], x = c[openId], keep = p.scrollTop;
+  const rel = (label, ids) => ids.length ? '<div class="rel"><span>' + label + '</span>' + ids.map(i => '<button type="button" class="chip" data-open="' + i + '">' + esc(BY[i].t) + '</button>').join("") + '</div>' : "";
+  p.innerHTML = '<div class="head"><div><div class="ty" style="font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">' + esc(TIERS[n.tier]) + (n.o ? " · optional" : "") + '</div><h2>' + esc(n.t) + '</h2></div><button type="button" class="x" id="close" aria-label="Close">×</button></div>' +
+    '<p class="desc">' + esc(n.d) + '</p>' +
+    '<div><div class="bar"><i style="width:' + (x.prog * 100) + '%"></i></div><div class="rel" style="margin-top:6px"><span>' + x.d + ' of ' + x.total + ' resources done</span></div></div>' +
+    (x.status === "locked" ? '<div class="rel"><span>Recommended after you are at least halfway through the prerequisite topics below.</span></div>' : "") +
+    rel("Builds on", n.p) + rel("Leads to", DEPS[n.id]) +
+    '<div class="tools"><button type="button" data-all="1">Mark all done</button><button type="button" data-all="0">Clear</button></div>' +
+    '<ul class="res">' + n.r.map((r, i) => '<li class="' + (state.done[r.id] ? "done" : "") + '"><button type="button" class="chk" role="checkbox" aria-checked="' + !!state.done[r.id] + '" aria-label="Mark ' + esc(r.title) + ' as done" data-res="' + r.id + '">✓</button>' +
+      '<div class="rt"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a><span class="ty">' + TYPE_LABEL[r.type] + (i === 0 ? '<span class="start">start here</span>' : "") + '</span></div></li>').join("") + '</ul>';
+  p.hidden = false; s.hidden = false; p.scrollTop = keep;
+}
+
+function renderAll() {
+  const c = compute(), recs = recommend(c);
+  renderStats(c); renderNext(c, recs); renderTree(c, recs); renderPanel(c);
+}
+
+/* ---------- persistence ---------- */
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- events ---------- */
+function openTopic(id) {
+  if (!BY[id]) return;
+  openId = id;
+  try { location.hash = id; } catch (e) {}
+  renderPanel(compute());
+  const x = $("close"); if (x) x.focus();
+}
+function closeTopic() {
+  openId = null;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+  renderPanel(compute());
+}
+
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) { openTopic(o.dataset.open); return; }
+  const g = e.target.closest("[data-goal]"); if (g) { state.goal = g.dataset.goal; save(); renderAll(); return; }
+  const r = e.target.closest("[data-res]");
+  if (r) {
+    const k = r.dataset.res;
+    if (state.done[k]) delete state.done[k]; else state.done[k] = Date.now();
+    save(); renderAll(); return;
+  }
+  const a = e.target.closest("[data-all]");
+  if (a && openId) {
+    BY[openId].r.forEach(x => {
+      if (a.dataset.all === "1") state.done[x.id] = state.done[x.id] || Date.now();
+      else delete state.done[x.id];
+    });
+    save(); renderAll(); return;
+  }
+  if (e.target.closest("#close") || e.target.id === "scrim") { closeTopic(); return; }
+});
+
+document.addEventListener("keydown", e => { if (e.key === "Escape" && openId) closeTopic(); });
+
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if (h && BY[h] && h !== openId) { openId = h; renderPanel(compute()); }
+  else if (!h && openId) { openId = null; renderPanel(compute()); }
+});
+
+$("theme-btn").addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+    (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  state.theme = isDark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  save();
+});
+
+let resetTimer = null;
+$("reset").addEventListener("click", () => {
+  const b = $("reset");
+  if (b.dataset.armed) {
+    clearTimeout(resetTimer);
+    delete b.dataset.armed;
+    b.textContent = "Reset progress";
+    state.done = {};
+    save(); renderAll(); return;
+  }
+  b.dataset.armed = "1";
+  b.textContent = "Click again to erase all progress";
+  resetTimer = setTimeout(() => { delete b.dataset.armed; b.textContent = "Reset progress"; }, 4000);
+});
+
+if (window.ResizeObserver) new ResizeObserver(() => drawEdges()).observe($("tree"));
+window.addEventListener("resize", () => drawEdges());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawEdges());
+
+renderAll();
+{ const h = location.hash.slice(1); if (h && BY[h]) { openId = h; renderPanel(compute()); } }
+</script>
+
+</body>
+</html>
